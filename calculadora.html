@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Doodle - Historial & Validación</title>
+    <!-- Hojas de Estilo -->
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sección Principal de la Calculadora -->
+        <section class="calculator-section">
+            <div class="title-container">
+                <h1 class="doodle-title">Calculadora Mágica</h1>
+                <p class="subtitle">¡Ingresa dos valores, elige la operación y calcula!</p>
+            </div>
+
+            <div class="calculator-body">
+                <!-- Pantalla de la Calculadora -->
+                <div class="calculator-screen" id="calc-screen">
+                    <!-- Burbuja de Error de Validación -->
+                    <div id="error-bubble" class="error-bubble hidden">
+                        <span class="error-text" id="error-text">¡Ingresa un número válido!</span>
+                        <div class="bubble-arrow"></div>
+                    </div>
+
+                    <!-- Visualización de Entradas Dobles -->
+                    <div class="screen-inputs">
+                        <div class="input-wrapper" id="wrapper-a">
+                            <label for="num-a" class="input-label">Valor A</label>
+                            <input type="text" id="num-a" class="screen-input" placeholder="0" autofocus
+                                autocomplete="off">
+                        </div>
+
+                        <div class="operator-display-container">
+                            <span id="op-display" class="op-display">+</span>
+                        </div>
+
+                        <div class="input-wrapper" id="wrapper-b">
+                            <label for="num-b" class="input-label">Valor B</label>
+                            <input type="text" id="num-b" class="screen-input" placeholder="0" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <!-- Área de Visualización de Resultados -->
+                    <div class="screen-result">
+                        <span class="equals-sign">=</span>
+                        <span id="result-display" class="result-text">?</span>
+                    </div>
+                </div>
+
+                <!-- Controles Auxiliares (Limpiar y Retroceder) -->
+                <div class="aux-controls">
+                    <button type="button" class="btn-aux btn-clear" id="btn-clear" title="Limpiar todo">C</button>
+                    <button type="button" class="btn-aux btn-backspace" id="btn-backspace"
+                        title="Borrar último carácter">⌫</button>
+                </div>
+
+                <!-- Teclado de la Calculadora (Rejilla de 4x4 igual a la imagen de referencia) -->
+                <div class="calculator-keypad">
+                    <!-- Fila 1 -->
+                    <button type="button" class="btn-key num-key" data-val="1">1</button>
+                    <button type="button" class="btn-key num-key" data-val="2">2</button>
+                    <button type="button" class="btn-key num-key" data-val="3">3</button>
+                    <button type="button" class="btn-key op-key" data-op="/">÷</button>
+
+                    <!-- Fila 2 -->
+                    <button type="button" class="btn-key num-key" data-val="4">4</button>
+                    <button type="button" class="btn-key num-key" data-val="5">5</button>
+                    <button type="button" class="btn-key num-key" data-val="6">6</button>
+                    <button type="button" class="btn-key op-key" data-op="*">×</button>
+
+                    <!-- Fila 3 -->
+                    <button type="button" class="btn-key num-key" data-val="7">7</button>
+                    <button type="button" class="btn-key num-key" data-val="8">8</button>
+                    <button type="button" class="btn-key num-key" data-val="9">9</button>
+                    <button type="button" class="btn-key op-key" data-op="+">+</button>
+
+                    <!-- Fila 4 -->
+                    <button type="button" class="btn-key num-key" data-val="0">0</button>
+                    <button type="button" class="btn-key num-key" data-val=".">.</button>
+                    <button type="button" class="btn-key action-key btn-equals" id="btn-equals">=</button>
+                    <button type="button" class="btn-key op-key" data-op="-">-</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Lateral / Bloc de Notas para el Historial -->
+        <aside class="history-section">
+            <div class="notebook">
+                <div class="notebook-rings">
+                    <span class="ring"></span>
+                    <span class="ring"></span>
+                    <span class="ring"></span>
+                    <span class="ring"></span>
+                    <span class="ring"></span>
+                    <span class="ring"></span>
+                    <span class="ring"></span>
+                    <span class="ring"></span>
+                </div>
+                <div class="notebook-content">
+                    <h2 class="history-title">Historial</h2>
+
+                    <div id="history-empty" class="history-empty">
+                        <p class="empty-msg">No hay cálculos recientes.</p>
+                        <p class="empty-tip">Realiza una operación para verla aquí y poder reutilizarla.</p>
+                    </div>
+
+                    <ul class="history-list" id="history-list">
+                        <!-- Los elementos de historial serán inyectados aquí por JS -->
+                    </ul>
+
+                    <div class="history-actions hidden" id="history-actions">
+                        <button type="button" class="btn-clear-history" id="btn-clear-history">Limpiar
+                            Historial</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Scripts de Lógica -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
